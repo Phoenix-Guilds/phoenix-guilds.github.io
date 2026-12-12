@@ -1,18 +1,21 @@
 ---
-layout: chat-layout
-title: "Защищенный чат Гильдии"
+layout: nest-default
+title: "Чат Гильдии"
 permalink: /nest/chat/
 ---
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-
-<div id="chat-wrapper">
-  {% include chat/header.html %} {% include chat/auth-gate.html %}
-
-  <div id="chat-messages"></div>
-
-  {% include chat/reply-preview.html %} {% include chat/input-area.html %}
+<div class="container my-4">
+  <div class="main-content p-4 text-center">
+    <h1>Чат теперь доступен только в приложении к аддону</h1>
+    <p class="mt-3 text-light">
+      Чат Гильдии больше не работает на сайте. Теперь он находится в приложении к аддону ItemStorageBrowser.
+      Описание аддона и приложения, а также ссылки на их страницы GitHub доступны на главной странице сайта.
+    </p>
+    <a
+      href="https://phoenix-guilds.github.io/nest/#ItemStorageBrowser"
+      class="btn btn-info btn-lg text-dark fw-bold"
+    >
+      Описание аддона и приложения
+    </a>
+  </div>
 </div>
-
-<audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3" preload="auto"></audio>

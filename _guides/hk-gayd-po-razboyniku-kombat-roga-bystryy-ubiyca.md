@@ -6,6 +6,7 @@ pinned: false
 order: 0
 created_at: "2026-06-08"
 updated_at: "2026-06-08"
+updated_at_auto: "2026-06-08"
 description: '"Ой, не, я рогой не умею..." - в прошлом. Машина для убийства в
   кожаных труселях.'
 ---

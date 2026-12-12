@@ -138,10 +138,27 @@ layout: null
 
           const today = new Date().toISOString().slice(0, 10);
           const createdAt = entryData.get("created_at") || today;
+          const updatedAt = entryData.get("updated_at");
+          const lastAutomaticUpdatedAt = entryData.get("updated_at_auto");
+          let savedUpdatedAt = updatedAt;
+          let savedAutomaticUpdatedAt = lastAutomaticUpdatedAt;
+
+          if (!updatedAt) {
+            savedUpdatedAt = today;
+            savedAutomaticUpdatedAt = today;
+          } else if (!lastAutomaticUpdatedAt) {
+            savedAutomaticUpdatedAt = updatedAt;
+          } else if (updatedAt === lastAutomaticUpdatedAt) {
+            savedUpdatedAt = today;
+            savedAutomaticUpdatedAt = today;
+          } else {
+            savedAutomaticUpdatedAt = updatedAt;
+          }
 
           return entry
             .setIn(["data", "created_at"], createdAt)
-            .setIn(["data", "updated_at"], today);
+            .setIn(["data", "updated_at"], savedUpdatedAt)
+            .setIn(["data", "updated_at_auto"], savedAutomaticUpdatedAt);
         },
       });
 

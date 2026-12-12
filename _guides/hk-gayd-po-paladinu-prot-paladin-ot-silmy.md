@@ -6,6 +6,7 @@ pinned: false
 order: 0
 created_at: "2026-03-29"
 updated_at: "2026-03-30"
+updated_at_auto: "2026-03-30"
 description: |-
   Бессмертие в латной броне? - пфф, это Прот.
   Не, ну реально невозможно убить.

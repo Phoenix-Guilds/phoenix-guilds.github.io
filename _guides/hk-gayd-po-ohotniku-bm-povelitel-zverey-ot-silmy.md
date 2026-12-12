@@ -6,6 +6,7 @@ pinned: false
 order: 0
 created_at: "2026-03-31"
 updated_at: "2026-03-31"
+updated_at_auto: "2026-03-31"
 description: Миша, фас. Или как скинуть с себя ответственность на пета.
 ---
 ### Питомец

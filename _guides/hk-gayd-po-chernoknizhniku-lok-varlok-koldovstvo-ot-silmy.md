@@ -6,6 +6,7 @@ pinned: false
 order: 0
 created_at: "2026-03-29"
 updated_at: "2026-03-29"
+updated_at_auto: "2026-03-29"
 description: >-
   Не хочешь умирать? - забери чужую жизнь. 
 

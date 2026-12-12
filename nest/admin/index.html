@@ -29,6 +29,28 @@ layout: null
         font-weight: 600;
         letter-spacing: 0.5px;
       }
+
+      #nc-root div:has(> div > label[for^="created_at-field-"]),
+      #nc-root div:has(> div > label[for^="updated_at-field-"]) {
+        display: inline-block;
+        width: calc(50% - 10px);
+        vertical-align: top;
+      }
+
+      #nc-root div:has(> div > label[for^="created_at-field-"]) {
+        margin-right: 16px;
+      }
+
+      @media (max-width: 480px) {
+        #nc-root div:has(> div > label[for^="created_at-field-"]),
+        #nc-root div:has(> div > label[for^="updated_at-field-"]) {
+          width: 100%;
+        }
+
+        #nc-root div:has(> div > label[for^="created_at-field-"]) {
+          margin-right: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -103,6 +125,23 @@ layout: null
         toPreview: (obj) => {
           const combinedClasses = `${obj.preset || ""} ${obj.custom_class || ""}`.trim();
           return `<img src="${obj.image}" alt="${obj.alt}" class="${combinedClasses}" style="${obj.style || ""}" />`;
+        },
+      });
+
+      CMS.registerEventListener({
+        name: "preSave",
+        handler: ({ entry }) => {
+          if (entry.get("collection") !== "guides") return;
+
+          const entryData = entry.get("data");
+          if (!entryData) return;
+
+          const today = new Date().toISOString().slice(0, 10);
+          const createdAt = entryData.get("created_at") || today;
+
+          return entry
+            .setIn(["data", "created_at"], createdAt)
+            .setIn(["data", "updated_at"], today);
         },
       });
 

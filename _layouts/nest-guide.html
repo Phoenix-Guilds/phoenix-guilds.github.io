@@ -77,11 +77,13 @@ layout: nest-default
     min-height: 0;
   }
 
-  .guide-layout .collapse.d-lg-block {
-    flex: 1;
-    display: flex !important;
-    flex-direction: column;
-    min-height: 0;
+  @media (min-width: 992px) {
+    .guide-layout .collapse.d-lg-block {
+      flex: 1;
+      display: flex !important;
+      flex-direction: column;
+      min-height: 0;
+    }
   }
 
   .guide-toc-box {
@@ -103,6 +105,7 @@ layout: nest-default
     overflow-y: auto;
     min-height: 0;
     padding: 1rem;
+    scroll-margin-top: calc(var(--guide-navbar-offset) + 1rem);
   }
   
   .guide-navigation-footer {
@@ -182,6 +185,7 @@ layout: nest-default
     const source = document.querySelector(".guide-full-text");
     const nav = document.getElementById("guide-nav");
     const panels = document.getElementById("guide-panels");
+    const contentArea = document.querySelector(".guide-content-area");
     const prevBtn = document.getElementById("guide-prev");
     const nextBtn = document.getElementById("guide-next");
 
@@ -289,7 +293,7 @@ layout: nest-default
       nav.appendChild(link);
     });
 
-    function show(id) {
+    function show(id, scrollToContent = true) {
       const index = sections.findIndex((s) => s.id === id);
       if (index === -1) return;
 
@@ -309,7 +313,10 @@ layout: nest-default
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === sections.length - 1;
 
-      panels.scrollTop = 0;
+      contentArea.scrollTop = 0;
+      if (scrollToContent && window.matchMedia("(max-width: 991.98px)").matches) {
+        contentArea.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     prevBtn.onclick = () => {
@@ -320,7 +327,7 @@ layout: nest-default
       if (currentIndex < sections.length - 1) show(sections[currentIndex + 1].id);
     };
 
-    if (sections.length) show(sections[0].id);
+    if (sections.length) show(sections[0].id, false);
 
     // --- вычисление высоты навбара ---
     function updateOffset() {

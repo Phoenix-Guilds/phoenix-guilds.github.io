@@ -36,6 +36,10 @@ collections:
           hint: "Эта картинка будет отображаться в сетке гайдов в админке",
         }
       - { label: "Краткое описание", name: "description", widget: "text", required: false }
+      - { label: "Закрепить вверху", name: "pinned", widget: "boolean", default: false, required: false, hint: "Закреплённые гайды отображаются выше остальных при любой сортировке." }
+      - { label: "Порядок по умолчанию", name: "order", widget: "number", default: 0, min: 0, required: false, hint: "Меньшее число показывается выше. При одинаковом значении порядок определяется по названию." }
+      - { label: "Дата создания", name: "created_at", widget: "datetime", default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false, hint: "Используется для сортировки гайдов." }
+      - { label: "Дата обновления", name: "updated_at", widget: "datetime", default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false, hint: "Обновляйте это поле вручную при публикации изменений гайда." }
       - { label: "Текст гайда", name: "body", widget: "markdown" }
 
   - name: "vacancies"

@@ -3,36 +3,104 @@ layout: nest-default
 title: Гайды
 ---
 
-<div class="container main my-3 my-lg-5">
+<link rel="stylesheet" href="{{ '/nest/assets/css/guides.css' | relative_url }}" />
+
+<div class="container guides-page my-3 my-lg-5">
   <div class="text-center mb-5">
     <h1 class="display-3">Полезные Гайды</h1>
     <p class="lead text-light">Опыт и знания игроков гильдии Phoenix Nest</p>
   </div>
 
-  <div class="main-content p-3 p-lg-5">
-    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
-      {% if site.guides.size > 0 %} {% for guide in site.guides %}
-      <div class="col">
-        <div class="card h-100 bg-dark border-secondary shadow-sm text-light">
-          <div class="card-body p-4">
-            <h2 class="h4 card-title mb-3">{{ guide.title }}</h2>
-            <p class="small text-muted">Автор: {{ guide.author }}</p>
-            <p class="card-text text-light-50">{{ guide.description }}</p>
-          </div>
-          <div class="card-footer bg-transparent border-top-0 pb-4 px-4">
-            <a href="{{ guide.url }}" class="btn btn-outline-info w-100">Читать подробнее</a>
-          </div>
+  {% if site.guides.size > 0 %}
+  <section class="main-content p-3 p-lg-5" aria-label="Библиотека гайдов">
+    <div class="row g-3 align-items-end mb-4">
+      <div class="col-12 col-lg-5">
+        <label for="guide-search" class="form-label text-light">Поиск по названию</label>
+        <input
+          id="guide-search"
+          class="form-control guide-control bg-dark text-light border-secondary"
+          type="search"
+          autocomplete="off"
+          placeholder="Введите название гайда"
+        />
+      </div>
+      <div class="col-12 col-lg-4">
+        <label for="guide-sort" class="form-label text-light">Сортировка</label>
+        <select id="guide-sort" class="form-select guide-control bg-dark text-light border-secondary">
+          <option value="default">Порядок по умолчанию</option>
+          <option value="title-asc">Название: от А до Я</option>
+          <option value="title-desc">Название: от Я до А</option>
+          <option value="created-asc">Дата создания: сначала старые</option>
+          <option value="created-desc">Дата создания: сначала новые</option>
+          <option value="updated-asc">Дата обновления: сначала старые</option>
+          <option value="updated-desc">Дата обновления: сначала новые</option>
+        </select>
+      </div>
+      <div class="guide-view-control col-12 col-lg-3">
+        <span class="form-label d-block text-light">Отображение</span>
+        <div class="btn-group guide-view-toggle d-flex" role="group" aria-label="Вид списка гайдов">
+          <button type="button" class="btn btn-outline-warning" data-guide-view="list" aria-pressed="false">Списком</button>
+          <button type="button" class="btn btn-outline-warning" data-guide-view="grid" aria-pressed="true">Плиткой</button>
         </div>
       </div>
-      {% endfor %} {% else %}
-      <div class="col-lg-8">
-        <div class="text-center p-5">
-          <i class="bi bi-journal-x d-block mb-3" style="font-size: 3rem; color: #adb5bd;"></i>
-          <h3 class="text-light">Библиотека гайдов пуста</h3>
-          <p class="text-muted mb-0">Мы еще не опубликовали свои гайды, но скоро здесь появятся первые знания.</p>
-        </div>
-      </div>
-      {% endif %}
     </div>
+
+    <p id="guide-results-status" class="text-light mb-3" role="status" aria-live="polite"></p>
+    <div id="guide-results" class="guide-results guide-results--grid">
+      {% for guide in site.guides %}
+      <article
+        class="guide-card card bg-dark border-secondary text-light"
+        data-title="{{ guide.title | default: guide.slug | escape }}"
+        data-pinned="{% if guide.pinned %}true{% else %}false{% endif %}"
+        data-order="{{ guide.order | default: 0 }}"
+        data-created="{% if guide.created_at %}{{ guide.created_at | date: '%Y-%m-%d' }}{% endif %}"
+        data-updated="{% if guide.updated_at %}{{ guide.updated_at | date: '%Y-%m-%d' }}{% endif %}"
+      >
+        <div class="card-body">
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+            <h2 class="h4 card-title mb-0">
+              <a href="{{ guide.url | relative_url }}">{{ guide.title | default: guide.slug }}</a>
+            </h2>
+            {% if guide.pinned %}
+            <span class="badge text-bg-warning">Закреплён</span>
+            {% endif %}
+          </div>
+          <p class="small text-muted mb-2">Автор: {{ guide.author | default: "Не указан" }}</p>
+          {% if guide.created_at or guide.updated_at %}
+          <p class="guide-dates small text-muted mb-2">
+            {% if guide.created_at %}
+            <span>Создан:
+              <time datetime="{{ guide.created_at | date: '%Y-%m-%d' }}">{{ guide.created_at | date: "%d.%m.%Y" }}</time>
+            </span>
+            {% endif %}
+            {% if guide.updated_at %}
+            <span>Обновлён:
+              <time datetime="{{ guide.updated_at | date: '%Y-%m-%d' }}">{{ guide.updated_at | date: "%d.%m.%Y" }}</time>
+            </span>
+            {% endif %}
+          </p>
+          {% endif %}
+          <p class="card-text text-light mb-2">{{ guide.description }}</p>
+        </div>
+        <div class="card-footer bg-transparent border-secondary">
+          <a href="{{ guide.url | relative_url }}" class="btn btn-outline-info w-100">Читать подробнее</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p id="guide-no-results" class="d-none text-center text-light p-4 mb-0" role="status">
+      По вашему запросу гайды не найдены.
+    </p>
+  </section>
+  {% else %}
+  <div class="main-content text-center p-5">
+    <i class="bi bi-journal-x d-block mb-3" style="font-size: 3rem; color: #adb5bd;"></i>
+    <h2 class="text-light">Библиотека гайдов пуста</h2>
+    <p class="text-muted mb-0">Мы еще не опубликовали свои гайды, но скоро здесь появятся первые знания.</p>
   </div>
+  {% endif %}
 </div>
+
+{% if site.guides.size > 0 %}
+<script src="{{ '/nest/assets/js/guides.js' | relative_url }}" defer></script>
+{% endif %}

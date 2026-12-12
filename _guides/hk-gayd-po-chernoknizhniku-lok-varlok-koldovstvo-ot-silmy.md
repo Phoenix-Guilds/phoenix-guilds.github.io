@@ -2,6 +2,10 @@
 layout: nest-guide
 title: ХК-гайд по чернокнижнику (лок, варлок - колдовство) от Сильмы
 author: Сильма
+pinned: false
+order: 0
+created_at: "2026-03-29"
+updated_at: "2026-03-29"
 description: >-
   Не хочешь умирать? - забери чужую жизнь. 
 

@@ -2,14 +2,14 @@
 layout: nest-guide
 title: Гайд по прокачке ХК от Сильмы
 author: Сильма
-pinned: false
-order: 0
-created_at: "2026-04-03"
-updated_at: "2026-12-10"
-updated_at_auto: "2026-12-10"
 description: |-
   Делюсь собственным разработанным путём прокачки персонажей на ХК. 
   При написании прохожу лично и всё конспектирую.
+pinned: true
+order: 0
+created_at: 2026-04-03
+updated_at: 2026-12-10
+updated_at_auto: 2026-12-10
 ---
 ### Прокачка персона жа "ЗА ОРДУ" по квестам от 1 до 79
 

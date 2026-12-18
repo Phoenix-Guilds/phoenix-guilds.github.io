@@ -1,15 +1,15 @@
 ---
+created_at: 2026-04-03
 layout: nest-guide
-title: Гайд по прокачке ХК от Сильмы
 author: Сильма
+order: 0
+updated_at: 2026-12-18
+updated_at_auto: 2026-12-18
+title: Гайд по прокачке ХК от Сильмы
+pinned: true
 description: |-
   Делюсь собственным разработанным путём прокачки персонажей на ХК. 
   При написании прохожу лично и всё конспектирую.
-pinned: true
-order: 0
-created_at: 2026-04-03
-updated_at: 2026-12-18
-updated_at_auto: 2026-12-18
 ---
 ### Прокачка персона жа "ЗА ОРДУ" по квестам от 1 до 79
 
@@ -67,11 +67,9 @@ updated_at_auto: 2026-12-18
 
 #### !!!!!!!!!! КАЧАЕМ СКЛАДСКОЙ АДДОН !!!!!!!!!!
 
-<https://github.com/Phoenix-Guilds/ItemStorageBrowser>
+Вся подробная информация на нашем сайте.
 
-И приложение-обновлятор к нему (если не хотите вручную обновлять БД складского аддона):
 
-<https://github.com/Phoenix-Guilds/ItemStorageDesktop>
 
 Берем со склада:
 
